@@ -158,6 +158,7 @@ export default function HomePage() {
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setActiveCategory(cat)}
                   className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
                     activeCategory === cat
@@ -249,7 +250,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-white/10 py-8 text-center text-xs text-zinc-500">
-        © {2026 {PROFILE.name}. Dibangun dengan Next.js & Framer Motion.
+        © 2026 {PROFILE.name}. Dibangun dengan Next.js &amp; Framer Motion.
       </footer>
 
       <AnimatePresence>
@@ -287,6 +288,7 @@ export default function HomePage() {
                 ))}
               </div>
               <button
+                type="button"
                 onClick={() => setSelectedProject(null)}
                 className="mt-6 w-full rounded-xl bg-white py-2.5 text-sm font-medium text-black transition hover:bg-amber-300"
               >
