@@ -249,7 +249,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-white/10 py-8 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} {PROFILE.name}. Dibangun dengan Next.js & Framer Motion.
+        © {2026 {PROFILE.name}. Dibangun dengan Next.js & Framer Motion.
       </footer>
 
       <AnimatePresence>
