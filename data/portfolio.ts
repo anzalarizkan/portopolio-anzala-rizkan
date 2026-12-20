@@ -23,8 +23,18 @@ export interface AiMotivationCard {
   body: string;
 }
 
+export interface AiToolSpotlight {
+  id: "chatgpt" | "gemini" | "claude";
+  name: string;
+  maker: string;
+  role: string;
+  accent: string;
+  motivation: string;
+}
+
 export interface Profile {
   brand: string;
+  greeting: string;
   name: string;
   role: string;
   university: string;
@@ -40,8 +50,9 @@ export interface Profile {
 }
 
 export const PROFILE: Profile = {
-  brand: "ANZAL.RIZKAN",
-  name: "Anzal Rizkan",
+  brand: "ANZALA.RIZKAN",
+  greeting: "Halo, saya Anzala Rizkan.",
+  name: "Anzala Rizkan",
   role: "Mahasiswa Informatika • Web Developer & Creative Designer",
   university: "Universitas Almuslim",
   origin: "Bener Meriah, Aceh",
@@ -59,6 +70,36 @@ export const PROFILE: Profile = {
   instagram: "https://www.instagram.com/anzalarizkan?gwpx=MTUzZnI1djFxcWR6Zw==",
   tiktok: "https://www.tiktok.com/@anzalarizkan",
 };
+
+export const AI_SPOTLIGHT: AiToolSpotlight[] = [
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    maker: "OpenAI",
+    role: "Brainstorming, Debugging & Struktur Ide",
+    accent: "text-emerald-300 border-emerald-400/35 bg-emerald-950/40",
+    motivation:
+      "Anggap ChatGPT sebagai partner diskusi 24 jam: pakai untuk mengurai alur logika, menguji skenario edge-case, lalu tetap verifikasi hasilnya sendiri.",
+  },
+  {
+    id: "gemini",
+    name: "Gemini",
+    maker: "Google",
+    role: "Riset Multimodal, Sintesis & Eksekusi Cepat",
+    accent: "text-amber-200 border-amber-300/35 bg-amber-950/35",
+    motivation:
+      "Di era informasi yang padat, Gemini membantu merangkum konteks lintas format—agar waktu belajarmu habis untuk membangun, bukan tenggelam mencari arah.",
+  },
+  {
+    id: "claude",
+    name: "Claude",
+    maker: "Anthropic",
+    role: "Refaktor Kode Rapi, Dokumentasi & Nuansa Tulis",
+    accent: "text-orange-200 border-orange-300/35 bg-orange-950/35",
+    motivation:
+      "Gunakan Claude untuk mempertajam keterbacaan kode dan tulisan teknis; yang ketinggalan zaman bukan manusia, melainkan cara kerja yang menolak beradaptasi.",
+  },
+];
 
 export const SKILLS = [
   "Next.js & React",
