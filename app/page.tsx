@@ -1,256 +1,541 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
   ArrowUpRight,
-  Code2,
   Mail,
   MapPin,
-  Sparkles,
   ExternalLink,
+  Sparkles,
+  Copy,
+  Check,
+  Layers,
+  X,
+  Compass,
+  CloudRain,
 } from "lucide-react";
+import { BrandMark } from "./components/BrandMark";
+import { ParticleName } from "./components/ParticleName";
+import { Rain3D } from "./components/Rain3D";
 import { PROFILE, PROJECTS, SKILLS, type Project } from "../data/portfolio";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
 const CATEGORIES = ["Semua", "Web System", "Creative & Visual", "Academic"] as const;
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
-
 export default function HomePage() {
+  const [showIntro, setShowIntro] = useState(true);
+  const [rainEnabled, setRainEnabled] = useState(true);
   const [activeCategory, setActiveCategory] = useState<string>("Semua");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const filteredProjects =
-    activeCategory === "Semua"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowIntro(false), 2100);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const avatarSrc = PROFILE.avatar?.trim() || "/images/foto.png";
+  const emblemSrc = "/images/ar-emblem.png";
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "Semua") return PROJECTS;
+    return PROJECTS.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0a0a0c]/75 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#" className="text-sm font-semibold tracking-widest text-white">
-            {PROFILE.brand}
-          </a>
-          <nav className="hidden gap-8 text-sm text-zinc-400 md:flex">
-            <a href="#tentang" className="hover:text-white transition">Tentang</a>
-            <a href="#proyek" className="hover:text-white transition">Proyek</a>
-            <a href="#kontak" className="hover:text-white transition">Kontak</a>
-          </nav>
-          <a
-            href="#kontak"
-            className="rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-1.5 text-xs font-medium text-amber-300 transition hover:bg-amber-400 hover:text-black"
+    <div className="relative min-h-screen flex flex-col bg-[#050807] text-zinc-100 selection:bg-amber-300 selection:text-zinc-950">
+      {/* Ambient Glow & Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        <div className="absolute -top-44 left-1/2 h-[460px] w-[820px] -translate-x-1/2 rounded-full bg-emerald-500/12 blur-[150px]" />
+        <div className="absolute top-[34%] right-[-140px] h-[380px] w-[380px] rounded-full bg-amber-300/12 blur-[140px]" />
+        <div
+          className="absolute inset-0 opacity-[0.045]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.45) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+          }}
+        />
+      </div>
+
+      {/* Vignette Gotik / Halloween */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_36%,rgba(2,4,4,0.9)_100%)]"
+      />
+
+      {/* Hujan 3D Realistis */}
+      <Rain3D active={rainEnabled} />
+
+      {/* Scroll Progress */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-emerald-300 via-amber-300 to-amber-100"
+      />
+
+      {/* Intro Animasi Emblem AR HD */}
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.05 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040606] px-6"
           >
-            Hubungi Saya
-          </a>
+            <motion.div
+              animate={{ opacity: [0, 0.24, 0, 0.45, 0] }}
+              transition={{
+                duration: 2.4,
+                repeat: Infinity,
+                times: [0, 0.08, 0.16, 0.24, 1],
+              }}
+              className="pointer-events-none fixed inset-0 bg-amber-200/15"
+            />
+
+            <div className="relative flex items-center justify-center">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+                className="h-52 w-52 rounded-full border border-dashed border-amber-300/35 md:h-64 md:w-64"
+              />
+              <motion.img
+                src={emblemSrc}
+                alt="Emblem AR"
+                initial={{ scale: 0.78, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.85, ease: EASE }}
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+                className="absolute h-44 w-44 object-contain drop-shadow-[0_0_55px_rgba(245,158,11,0.38)] md:h-56 md:w-56"
+              />
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.5, ease: EASE }}
+              className="mt-6 text-center"
+            >
+              <p className="text-xs uppercase tracking-[0.45em] text-amber-200/90">
+                {PROFILE.brand}
+              </p>
+              <p className="mt-1.5 text-[11px] text-zinc-500">
+                Menyiapkan ruang editorial...
+              </p>
+            </motion.div>
+
+            <button
+              type="button"
+              onClick={() => setShowIntro(false)}
+              className="mt-7 rounded-full border border-amber-300/30 bg-black/50 px-5 py-1.5 text-xs text-zinc-300 transition hover:border-amber-300 hover:text-white"
+            >
+              Masuk sekarang →
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070b0a]/75 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <BrandMark monogram="AR" fullName={PROFILE.name} />
+          <nav className="hidden gap-8 text-sm text-zinc-400 md:flex">
+            <a href="#tentang" className="transition hover:text-white">
+              Tentang Saya
+            </a>
+            <a href="#sorotan" className="transition hover:text-white">
+              Sorotan
+            </a>
+            <a href="#kontak" className="transition hover:text-white">
+              Kontak
+            </a>
+          </nav>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setRainEnabled((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${
+                rainEnabled
+                  ? "border-emerald-400/40 bg-emerald-950/60 text-emerald-200"
+                  : "border-white/15 bg-white/5 text-zinc-400 hover:text-white"
+              }`}
+            >
+              <CloudRain className="h-3.5 w-3.5" />
+              <span>Hujan 3D: {rainEnabled ? "On" : "Off"}</span>
+            </button>
+            <a
+              href="#kontak"
+              className="rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-300 hover:text-zinc-950"
+            >
+              Kontak
+            </a>
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6">
-        <section className="py-24 md:py-36">
-          <motion.div initial="hidden" animate="visible" className="max-w-3xl space-y-6">
-            <motion.div
-              variants={fadeUp}
-              custom={0}
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-zinc-300"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              <span>Tersedia untuk kolaborasi & proyek web</span>
-            </motion.div>
+      <main className="relative z-20 mx-auto w-full max-w-6xl flex-1 px-6">
+        {/* Hero Editorial + Stage Card */}
+        <section className="grid items-center gap-10 py-16 md:grid-cols-12 md:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.72, ease: EASE }}
+            className="space-y-6 md:col-span-7"
+          >
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-950/55 px-3.5 py-1 text-xs text-emerald-200">
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+              <span>{PROFILE.role}</span>
+            </div>
 
-            <motion.h1
-              variants={fadeUp}
-              custom={1}
-              className="text-4xl font-semibold leading-tight tracking-tight text-white md:text-6xl"
-            >
-              Halo, saya{" "}
-              <span className="bg-gradient-to-r from-amber-200 via-amber-400 to-orange-300 bg-clip-text text-transparent">
-                {PROFILE.name}
+            <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl">
+              Dari rasa ingin tahu jadi{" "}
+              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
+                identitas &amp; karya nyata.
               </span>
-              .
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={fadeUp}
-              custom={2}
-              className="max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg"
-            >
+            <div className="pt-1">
+              <ParticleName text={PROFILE.name} className="w-full max-w-xl" />
+            </div>
+
+            <p className="max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg">
               {PROFILE.bio}
-            </motion.p>
+            </p>
 
-            <motion.div variants={fadeUp} custom={3} className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href="#proyek"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-amber-300"
+                href="#tentang"
+                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-amber-200"
               >
-                Lihat Proyek
+                Kenali Saya
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
-                href="#tentang"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-zinc-200 transition hover:border-white/40 hover:bg-white/5"
+                href="#sorotan"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-zinc-200 transition hover:border-white/35 hover:bg-white/[0.07]"
               >
-                Tentang & Keahlian
+                Lihat Sorotan
               </a>
-            </motion.div>
+            </div>
           </motion.div>
+
+          {/* Kartu Panggung Samping */}
+          <motion.aside
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
+            className="relative overflow-hidden rounded-3xl border border-amber-200/20 bg-gradient-to-b from-emerald-950/55 via-[#0b1310] to-[#080c0b] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.6)] md:col-span-5"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center gap-2 text-xs text-amber-200">
+                <Compass className="h-4 w-4" />
+                <span>Edition 2026</span>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-[11px] text-emerald-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                Open to Work
+              </span>
+            </div>
+
+            <div className="mt-5 flex flex-col items-center rounded-2xl border border-white/10 bg-black/25 p-4">
+              <img
+                src={emblemSrc}
+                alt="Emblem AR"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+                className="h-28 w-28 object-contain drop-shadow-[0_0_26px_rgba(245,158,11,0.3)]"
+              />
+              <div className="mt-3 flex w-full items-center gap-3.5 border-t border-white/10 pt-3.5">
+                <img
+                  src={avatarSrc}
+                  alt={PROFILE.name}
+                  className="h-14 w-14 rounded-2xl border border-amber-300/30 object-cover object-top"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-white">{PROFILE.name}</p>
+                  <p className="text-xs text-zinc-400">{PROFILE.brand}</p>
+                </div>
+              </div>
+            </div>
+
+            <dl className="mt-5 space-y-3 text-xs">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+                <dt className="text-zinc-400">Fokus Utama</dt>
+                <dd className="font-medium text-amber-200">Web &amp; Visual 9:16</dd>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+                <dt className="text-zinc-400">Arsip Kurasi</dt>
+                <dd className="font-medium text-zinc-100">{PROJECTS.length} Proyek</dd>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+                <dt className="text-zinc-400">Lokasi</dt>
+                <dd className="font-medium text-zinc-100">Aceh, Indonesia</dd>
+              </div>
+            </dl>
+          </motion.aside>
         </section>
 
+        {/* Bagian Foto + Cerita Diri */}
         <section id="tentang" className="border-t border-white/10 py-20">
-          <div className="grid gap-12 md:grid-cols-12">
+          <div className="grid items-start gap-12 md:grid-cols-12">
             <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={fadeUp}
-              className="md:col-span-5"
-            >
-              <h2 className="text-2xl font-semibold text-white md:text-3xl">Tentang & Fokus</h2>
-              <p className="mt-4 flex items-center gap-2 text-sm text-zinc-400">
-                <MapPin className="h-4 w-4 text-amber-400" />
-                {PROFILE.location}
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              variants={fadeUp}
-              custom={1}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.65, ease: EASE }}
               className="space-y-6 md:col-span-7"
             >
-              <p className="leading-relaxed text-zinc-300">
-                Saya menggabungkan pengembangan sistem informasi yang terstruktur dengan kepekaan
-                visual. Mulai dari perancangan database relasional hingga tampilan antarmuka yang
-                bersih dan materi visual produk yang siap dipublikasikan.
+              <div className="space-y-3">
+                <p className="text-xs uppercase tracking-[0.24em] text-amber-300/90">
+                  Tentang Diri
+                </p>
+                <h2 className="text-3xl font-semibold leading-snug text-white md:text-4xl">
+                  Halo, saya {PROFILE.name}. Saya menikmati proses merangkai kode, estetika, dan cerita.
+                </h2>
+              </div>
+
+              <p className="text-sm leading-relaxed text-zinc-300 md:text-base">
+                Ruang ini saya bangun sebagai catatan personal—bukan sekadar daftar tautan—untuk
+                membagikan sudut pandang, eksplorasi antarmuka, serta karya visual yang saya
+                kerjakan dengan penuh ketelitian.
               </p>
-              <div className="flex flex-wrap gap-2.5">
-                {SKILLS.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs text-zinc-200"
-                  >
-                    {skill}
-                  </span>
-                ))}
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+                  <p className="text-xs text-zinc-400">Lokasi</p>
+                  <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100">
+                    <MapPin className="h-4 w-4 text-amber-300" />
+                    {PROFILE.location}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
+                  <p className="text-xs text-zinc-400">Pendekatan</p>
+                  <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100">
+                    <Layers className="h-4 w-4 text-emerald-300" />
+                    Presisi &amp; Karakter
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-2.5 pt-1">
+                <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">
+                  Keahlian &amp; Eksplorasi
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {SKILLS.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-200 transition hover:border-amber-300/40"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
             </motion.div>
+
+            <div className="md:col-span-5">
+              <div className="group relative overflow-hidden rounded-3xl border border-amber-200/25 bg-gradient-to-b from-emerald-950/40 to-[#090f0d] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
+                <div className="overflow-hidden rounded-2xl">
+                  <img
+                    src={avatarSrc}
+                    alt={PROFILE.name}
+                    loading="eager"
+                    decoding="async"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (img.dataset.fallbackApplied) return;
+                      img.dataset.fallbackApplied = "1";
+                      img.src = "/images/foto.png";
+                    }}
+                    className="aspect-[4/5] w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs">
+                  <span className="font-medium tracking-wide text-zinc-200">
+                    {PROFILE.brand}
+                  </span>
+                  <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 text-[11px] text-amber-200">
+                    Editorial Portrait
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section id="proyek" className="border-t border-white/10 py-20">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        {/* Sorotan Personal */}
+        <section id="sorotan" className="border-t border-white/10 py-20">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 className="text-2xl font-semibold text-white md:text-3xl">Proyek Pilihan</h2>
-              <p className="mt-2 text-sm text-zinc-400">
-                Kumpulan sistem web, branding visual, dan riset yang pernah dikerjakan.
+              <p className="text-xs uppercase tracking-[0.22em] text-amber-300/90">
+                Kurasi
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold text-white md:text-3xl">
+                Sorotan Personal
+              </h2>
+              <p className="mt-1 text-sm text-zinc-400">
+                Klik kartu untuk membuka catatan dan detail lengkap.
               </p>
             </div>
+
             <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
-                    activeCategory === cat
-                      ? "bg-amber-400 text-black"
-                      : "border border-white/10 text-zinc-400 hover:border-white/30 hover:text-white"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+              {CATEGORIES.map((cat) => {
+                const active = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                      active
+                        ? "bg-amber-300 text-zinc-950"
+                        : "border border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-white"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project, index) => (
-                <motion.article
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35, delay: index * 0.04 }}
-                  onClick={() => setSelectedProject(project)}
-                  className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-amber-400/40 hover:bg-white/[0.06]"
-                >
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project, idx) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                onClick={() => setSelectedProject(project)}
+                className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-300/45 hover:bg-white/[0.055]"
+              >
+                <div>
                   <div className="flex items-center justify-between text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1.5 text-amber-300/90">
-                      <Code2 className="h-3.5 w-3.5" />
-                      {project.category}
-                    </span>
+                    <span className="text-amber-300/90">{project.category}</span>
                     <span>{project.year}</span>
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-white group-hover:text-amber-200 transition">
+                  <h3 className="mt-3 text-lg font-semibold text-white transition group-hover:text-amber-200">
                     {project.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
                     {project.description}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                </div>
+
+                <div className="mt-6 space-y-4">
+                  <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md bg-white/5 px-2.5 py-1 text-[11px] text-zinc-300"
+                        className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-zinc-300"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+                  <div className="flex items-center justify-between border-t border-white/10 pt-3 text-xs text-zinc-400">
+                    <span>Buka detail</span>
+                    <ArrowUpRight className="h-4 w-4 text-amber-300 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </section>
 
-        <section id="kontak" className="border-t border-white/10 py-24 text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="mx-auto max-w-xl space-y-6"
-          >
-            <h2 className="text-3xl font-semibold text-white md:text-4xl">Mari Berkolaborasi</h2>
-            <p className="text-sm leading-relaxed text-zinc-400 md:text-base">
-              Punya ide aplikasi web, kebutuhan sistem database, atau proyek visual kreatif? Kirim
-              pesan kapan saja.
+        {/* Kontak */}
+        <section id="kontak" className="border-t border-white/10 py-20">
+          <div className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center md:p-12">
+            <p className="text-xs uppercase tracking-[0.24em] text-amber-300/90">
+              Kontak
             </p>
-            <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <h2 className="mt-2 text-3xl font-semibold text-white">Terhubung</h2>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              Punya cerita, diskusi, atau kolaborasi? Kirim pesan kapan saja.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-medium text-black transition hover:bg-amber-300"
+                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-6 py-3 text-sm font-medium text-zinc-950 transition hover:bg-amber-200"
               >
                 <Mail className="h-4 w-4" />
                 {PROFILE.email}
               </a>
-              <a
-                href={PROFILE.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-3 text-sm text-zinc-200 transition hover:bg-white/10"
               >
-                Instagram
-                <ExternalLink className="h-4 w-4" />
-              </a>
+                {copiedEmail ? (
+                  <>
+                    <Check className="h-4 w-4 text-emerald-300" />
+                    Tersalin
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" />
+                    Salin Email
+                  </>
+                )}
+              </button>
+
+              {PROFILE.instagram && (
+                <a
+                  href={PROFILE.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+                >
+                  Instagram
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+
+              {(PROFILE as { tiktok?: string }).tiktok && (
+                <a
+                  href={(PROFILE as { tiktok?: string }).tiktok}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10"
+                >
+                  TikTok
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
             </div>
-          </motion.div>
+          </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/10 py-8 text-center text-xs text-zinc-500">
-        © 2026 {PROFILE.name}. Dibangun dengan Next.js &amp; Framer Motion.
+      <footer className="relative z-20 border-t border-white/10 py-8 text-center text-xs text-zinc-500">
+        © 2026 {PROFILE.name} • {PROFILE.brand}
       </footer>
 
       <AnimatePresence>
@@ -260,24 +545,36 @@ export default function HomePage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.28, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#121216] p-6 shadow-2xl"
+              className="w-full max-w-lg rounded-3xl border border-white/15 bg-[#0e1412] p-6 shadow-2xl"
             >
               <div className="flex items-center justify-between text-xs text-amber-300">
-                <span>{selectedProject.category}</span>
-                <span className="text-zinc-400">{selectedProject.year}</span>
+                <span>
+                  {selectedProject.category} • {selectedProject.year}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Tutup modal"
+                  className="rounded-lg p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <h3 className="mt-3 text-xl font-semibold text-white">{selectedProject.title}</h3>
+              <h3 className="mt-3 text-xl font-semibold text-white">
+                {selectedProject.title}
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-300">
                 {selectedProject.description}
               </p>
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {selectedProject.tags.map((tag) => (
                   <span
                     key={tag}
@@ -290,7 +587,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="mt-6 w-full rounded-xl bg-white py-2.5 text-sm font-medium text-black transition hover:bg-amber-300"
+                className="mt-6 w-full rounded-xl bg-amber-300 py-2.5 text-sm font-medium text-zinc-950 transition hover:bg-amber-200"
               >
                 Tutup
               </button>

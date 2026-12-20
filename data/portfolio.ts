@@ -6,63 +6,74 @@ export interface Project {
   description: string;
   tags: string[];
   link?: string;
+  image?: string;
+  aspect?: "landscape" | "portrait" | "vertical";
 }
 
-export const PROFILE = {
+export interface Profile {
+  brand: string;
+  name: string;
+  role: string;
+  avatar: string;
+  location: string;
+  bio: string;
+  email: string;
+  github: string;
+  instagram: string;
+  tiktok: string;
+}
+
+export const PROFILE: Profile = {
   brand: "ANZALA.RIZKAN",
   name: "Anzala Rizkan",
   role: "Web Developer & Creative Designer",
-  location: "Bener Meriah, Aceh, Indonesia",
-  bio: "Membangun aplikasi web yang rapi dan fungsional berbasis PHP, CodeIgniter, MySQL, serta antarmuka modern — sekaligus mengurasi visual produk dan konten kreatif vertikal (9:16).",
-  email: "halo@rizkan.dev",
-  github: "https://github.com/username",
-  instagram: "https://instagram.com/mueza.shop",
+  avatar: "/images/foto.png",
+  location: "Desa Negeri Antara, Pintu Rime Gayo, Aceh",
+  bio: "Membangun aplikasi web yang rapi dan fungsional, antarmuka modern, serta visual kreatif dan editorial.",
+  email: "anzalarizkan40@gmail.com",
+  github: "https://github.com/anzalarizkan",
+  instagram: "https://www.instagram.com/anzalarizkan?gwpx=MTUzZnI1djFxcWR6Zw==",
+  tiktok: "https://www.tiktok.com/@anzalarizkan",
 };
 
 export const SKILLS = [
-  "PHP & CodeIgniter 3",
-  "MySQL & Relational DB",
-  "Next.js & Tailwind CSS",
-  "Bootstrap 5 & UI Design",
-  "Single Moving Average (Forecasting)",
-  "Branding & Visual Showcase (9:16)",
+  "Next.js & React",
+  "TypeScript & Tailwind CSS",
+  "PHP & MySQL",
+  "UI/UX & Motion",
+  "Brand Identity",
+  "Visual & Editorial Showcase",
 ];
 
 export const PROJECTS: Project[] = [
   {
-    id: "kopi-gayo",
-    title: "Sistem Informasi Panen & Prediksi Kopi Gayo",
+    id: "web-architecture",
+    title: "Antarmuka & Arsitektur Web",
     category: "Web System",
     year: "2026",
     description:
-      "Aplikasi web pendataan hasil panen kopi Arabika di Kecamatan Pintu Rime Gayo menggunakan metode Waterfall, konversi kaleng/bambu otomatis, dan prediksi panen berbasis Single Moving Average (n=3).",
-    tags: ["CodeIgniter 3", "MySQL", "Bootstrap 5", "SMA Forecasting"],
+      "Pengembangan antarmuka responsif, alur data terstruktur, dan komponen modular dengan fokus pada performa serta keterbacaan.",
+    tags: ["Next.js", "TypeScript", "UI System"],
+    aspect: "landscape",
   },
   {
-    id: "sim-surat",
-    title: "SIM-SURAT Informatika",
-    category: "Web System",
-    year: "2026",
-    description:
-      "Sistem pengajuan dan pengelolaan surat keterangan aktif mahasiswa Program Studi Informatika dengan validasi QR, manajemen hak akses admin, dan ekspor laporan.",
-    tags: ["PHP", "MySQL", "QR Validation", "Role-Based Access"],
-  },
-  {
-    id: "mueza-shop",
-    title: "mueza.shop — Branding & Visual Showcase",
+    id: "visual-editorial",
+    title: "Eksplorasi Visual & Kampanye 9:16",
     category: "Creative & Visual",
     year: "2026",
     description:
-      "Konsep identitas visual minimalis, katalog flat-lay, dan storyboard video vertikal 9:16 untuk promosi busana dan produk retail online.",
-    tags: ["Branding", "9:16 Showcase", "Art Direction"],
+      "Kurasi identitas visual, tata letak editorial, dan konten vertikal 9:16 yang konsisten untuk kebutuhan presentasi digital.",
+    tags: ["Art Direction", "Visual Design", "9:16"],
+    aspect: "vertical",
   },
   {
-    id: "karya-ilmiah",
-    title: "Riset Perubahan Sosial Budaya (Urbanisasi)",
+    id: "urbanisasi-riset",
+    title: "Riset Perubahan Sosial Budaya",
     category: "Academic",
     year: "2026",
     description:
-      "Karya ilmiah kelulusan mengenai perubahan sosial budaya masyarakat Desa Negeri Antara akibat arus urbanisasi, disusun sistematis dari Bab 1 hingga Bab 5.",
-    tags: ["Research", "Academic Writing", "Sociology"],
+      "Catatan riset dan dokumentasi sistematis mengenai dinamika sosial budaya akibat arus urbanisasi.",
+    tags: ["Research", "Documentation"],
+    aspect: "portrait",
   },
 ];
