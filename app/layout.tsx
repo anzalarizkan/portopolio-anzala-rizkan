@@ -1,17 +1,29 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const poppins = Poppins({
+const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+
+const bodyFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+});
+
+const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Anzala Rizkan — Web Developer & Creative Portfolio",
+  title: "Anzal Rizkan — Informatika, Web & AI Portfolio",
   description:
-    "Portofolio web development, sistem informasi berbasis PHP/MySQL & CodeIgniter, serta kurasi visual dan branding digital.",
+    "Portofolio Anzal Rizkan, Mahasiswa Informatika Universitas Almuslim dari Bener Meriah, Aceh.",
 };
 
 export default function RootLayout({
@@ -20,10 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="scroll-smooth">
-      <body
-        className={`${poppins.variable} font-sans bg-[#0a0a0c] text-zinc-100 antialiased selection:bg-amber-400/30 selection:text-amber-200`}
-      >
+    <html
+      lang="id"
+      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
+    >
+      <body className="bg-[#050807] font-sans text-zinc-100 antialiased">
         {children}
       </body>
     </html>
