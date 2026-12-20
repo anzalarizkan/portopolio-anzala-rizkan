@@ -13,11 +13,9 @@ import {
   Layers,
   X,
   Compass,
-  CloudRain,
 } from "lucide-react";
 import { BrandMark } from "./components/BrandMark";
 import { ParticleName } from "./components/ParticleName";
-import { Rain3D } from "./components/Rain3D";
 import { PROFILE, PROJECTS, SKILLS, type Project } from "../data/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -25,7 +23,6 @@ const CATEGORIES = ["Semua", "Web System", "Creative & Visual", "Academic"] as c
 
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(true);
-  const [rainEnabled, setRainEnabled] = useState(true);
   const [activeCategory, setActiveCategory] = useState<string>("Semua");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -38,7 +35,7 @@ export default function HomePage() {
   });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowIntro(false), 2100);
+    const timer = window.setTimeout(() => setShowIntro(false), 2300);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -79,14 +76,11 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Vignette Gotik / Halloween */}
+      {/* Vignette Gotik Halus */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_36%,rgba(2,4,4,0.9)_100%)]"
+        className="pointer-events-none fixed inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_42%,rgba(2,4,4,0.86)_100%)]"
       />
-
-      {/* Hujan 3D Realistis */}
-      <Rain3D active={rainEnabled} />
 
       {/* Scroll Progress */}
       <motion.div
@@ -94,37 +88,61 @@ export default function HomePage() {
         className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-emerald-300 via-amber-300 to-amber-100"
       />
 
-      {/* Intro Animasi Emblem AR HD */}
+      {/* Intro Halloween Dramatis — Langsung Logo (Tanpa Bulatan) */}
       <AnimatePresence>
         {showIntro && (
           <motion.div
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.05 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040606] px-6"
+            exit={{ opacity: 0, filter: "brightness(2.2) contrast(1.4)" }}
+            transition={{ duration: 0.55, ease: EASE }}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#020303] px-6"
           >
+            {/* Kilatan Petir & Flicker Horor */}
             <motion.div
-              animate={{ opacity: [0, 0.24, 0, 0.45, 0] }}
-              transition={{
-                duration: 2.4,
-                repeat: Infinity,
-                times: [0, 0.08, 0.16, 0.24, 1],
+              aria-hidden="true"
+              animate={{
+                opacity: [0, 0.72, 0, 0.12, 0.92, 0.05, 0.48, 0],
               }}
-              className="pointer-events-none fixed inset-0 bg-amber-200/15"
+              transition={{
+                duration: 2.3,
+                times: [0, 0.07, 0.13, 0.25, 0.34, 0.45, 0.62, 1],
+                repeat: 0,
+              }}
+              className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(254,243,199,0.55),rgba(127,29,29,0.22)_45%,rgba(0,0,0,0.95)_85%)]"
             />
 
-            <div className="relative flex items-center justify-center">
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-                className="h-52 w-52 rounded-full border border-dashed border-amber-300/35 md:h-64 md:w-64"
-              />
-              <motion.img
+            {/* Kabut / Asap Gotik Bergerak */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ x: ["-6%", "6%", "-4%"], opacity: [0.22, 0.42, 0.25] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(153,27,27,0.24),transparent_65%)]"
+            />
+
+            {/* Vignette Tebal Khusus Intro */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,transparent_22%,rgba(0,0,0,0.96)_100%)]"
+            />
+
+            {/* Logo Langsung Tampil (Tajam, Tanpa Lingkaran) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 1.14, y: 8 }}
+              animate={{
+                opacity: [0, 1, 0.35, 1, 0.85, 1],
+                scale: [1.14, 1, 1.02, 1, 1.01, 1],
+                x: [0, -4, 5, -2, 2, 0],
+              }}
+              transition={{
+                duration: 1.45,
+                times: [0, 0.16, 0.28, 0.42, 0.72, 1],
+                ease: EASE,
+              }}
+              className="relative z-10 border border-amber-300/35 bg-black/70 p-2.5 shadow-[0_0_90px_rgba(185,28,28,0.42),0_0_45px_rgba(245,158,11,0.28)]"
+            >
+              <img
                 src={emblemSrc}
                 alt="Emblem AR"
-                initial={{ scale: 0.78, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.85, ease: EASE }}
                 onError={(e) => {
                   const img = e.currentTarget;
                   if (img.dataset.fallbackApplied) {
@@ -134,28 +152,28 @@ export default function HomePage() {
                   img.dataset.fallbackApplied = "1";
                   img.src = "/images/foto.png";
                 }}
-                className="absolute h-44 w-44 rounded-full object-cover drop-shadow-[0_0_55px_rgba(245,158,11,0.38)] md:h-56 md:w-56"
+                className="h-52 w-52 object-cover contrast-125 brightness-105 md:h-64 md:w-64"
               />
-            </div>
+            </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5, ease: EASE }}
-              className="mt-6 text-center"
+              transition={{ delay: 0.35, duration: 0.45, ease: EASE }}
+              className="relative z-10 mt-6 text-center"
             >
-              <p className="text-xs uppercase tracking-[0.45em] text-amber-200/90">
+              <p className="text-xs uppercase tracking-[0.5em] text-amber-200/90">
                 {PROFILE.brand}
               </p>
-              <p className="mt-1.5 text-[11px] text-zinc-500">
-                Menyiapkan ruang editorial...
+              <p className="mt-1.5 text-[11px] tracking-[0.2em] text-red-300/70">
+                MIDNIGHT ARCHIVE • HALLOWEEN EDITION
               </p>
             </motion.div>
 
             <button
               type="button"
               onClick={() => setShowIntro(false)}
-              className="mt-7 rounded-full border border-amber-300/30 bg-black/50 px-5 py-1.5 text-xs text-zinc-300 transition hover:border-amber-300 hover:text-white"
+              className="relative z-10 mt-7 border border-red-400/35 bg-black/75 px-5 py-1.5 text-xs text-zinc-200 transition hover:border-amber-300 hover:text-amber-200"
             >
               Masuk sekarang →
             </button>
@@ -178,26 +196,12 @@ export default function HomePage() {
               Kontak
             </a>
           </nav>
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setRainEnabled((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition ${
-                rainEnabled
-                  ? "border-emerald-400/40 bg-emerald-950/60 text-emerald-200"
-                  : "border-white/15 bg-white/5 text-zinc-400 hover:text-white"
-              }`}
-            >
-              <CloudRain className="h-3.5 w-3.5" />
-              <span>Hujan 3D: {rainEnabled ? "On" : "Off"}</span>
-            </button>
-            <a
-              href="#kontak"
-              className="rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-300 hover:text-zinc-950"
-            >
-              Kontak
-            </a>
-          </div>
+          <a
+            href="#kontak"
+            className="rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-300 hover:text-zinc-950"
+          >
+            Kontak
+          </a>
         </div>
       </header>
 
@@ -278,7 +282,7 @@ export default function HomePage() {
                   img.dataset.fallbackApplied = "1";
                   img.src = "/images/foto.png";
                 }}
-                className="h-28 w-28 rounded-full object-cover drop-shadow-[0_0_26px_rgba(245,158,11,0.3)]"
+                className="h-28 w-28 rounded-xl border border-amber-300/25 object-cover drop-shadow-[0_0_26px_rgba(245,158,11,0.3)]"
               />
               <div className="mt-3 flex w-full items-center gap-3.5 border-t border-white/10 pt-3.5">
                 <img
