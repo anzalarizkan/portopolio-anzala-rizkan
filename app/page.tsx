@@ -43,7 +43,7 @@ export default function HomePage() {
   }, []);
 
   const avatarSrc = PROFILE.avatar?.trim() || "/images/foto.png";
-  const emblemSrc = "/images/ar-emblem.png";
+  const emblemSrc = "/images/ar-emblem.jpg";
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "Semua") return PROJECTS;
@@ -126,9 +126,15 @@ export default function HomePage() {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.85, ease: EASE }}
                 onError={(e) => {
-                  e.currentTarget.style.display = "none";
+                  const img = e.currentTarget;
+                  if (img.dataset.fallbackApplied) {
+                    img.style.display = "none";
+                    return;
+                  }
+                  img.dataset.fallbackApplied = "1";
+                  img.src = "/images/foto.png";
                 }}
-                className="absolute h-44 w-44 object-contain drop-shadow-[0_0_55px_rgba(245,158,11,0.38)] md:h-56 md:w-56"
+                className="absolute h-44 w-44 rounded-full object-cover drop-shadow-[0_0_55px_rgba(245,158,11,0.38)] md:h-56 md:w-56"
               />
             </div>
 
@@ -264,9 +270,15 @@ export default function HomePage() {
                 src={emblemSrc}
                 alt="Emblem AR"
                 onError={(e) => {
-                  e.currentTarget.style.display = "none";
+                  const img = e.currentTarget;
+                  if (img.dataset.fallbackApplied) {
+                    img.style.display = "none";
+                    return;
+                  }
+                  img.dataset.fallbackApplied = "1";
+                  img.src = "/images/foto.png";
                 }}
-                className="h-28 w-28 object-contain drop-shadow-[0_0_26px_rgba(245,158,11,0.3)]"
+                className="h-28 w-28 rounded-full object-cover drop-shadow-[0_0_26px_rgba(245,158,11,0.3)]"
               />
               <div className="mt-3 flex w-full items-center gap-3.5 border-t border-white/10 pt-3.5">
                 <img
