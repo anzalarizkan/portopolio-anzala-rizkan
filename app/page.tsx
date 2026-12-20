@@ -16,7 +16,7 @@ import {
   Mountain,
   Terminal,
   Cpu,
-  Monitor,
+  Menu,
 } from "lucide-react";
 import { BrandMark } from "./components/BrandMark";
 import { ParticleName } from "./components/ParticleName";
@@ -56,7 +56,7 @@ function HoverText({
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(true);
   const [lightning, setLightning] = useState(0);
-  const [desktopMode, setDesktopMode] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string>("Semua");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -72,16 +72,6 @@ export default function HomePage() {
     const timer = window.setTimeout(() => setShowIntro(false), 3000);
     return () => window.clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    const meta = document.querySelector('meta[name="viewport"]');
-    if (!meta) return;
-    if (desktopMode) {
-      meta.setAttribute("content", "width=1280, initial-scale=0.32, maximum-scale=3");
-    } else {
-      meta.setAttribute("content", "width=device-width, initial-scale=1");
-    }
-  }, [desktopMode]);
 
   const avatarSrc = PROFILE.avatar?.trim() || "/images/foto.png";
   const emblemSrc = "/images/ar-emblem.jpg";
@@ -102,11 +92,7 @@ export default function HomePage() {
   };
 
   return (
-    <div
-      className={`relative flex min-h-screen flex-col overflow-x-clip bg-[#050807] text-zinc-100 selection:bg-amber-300 selection:text-zinc-950 ${
-        desktopMode ? "min-w-[1280px]" : ""
-      }`}
-    >
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#050807] text-zinc-100 selection:bg-amber-300 selection:text-zinc-950">
       {/* Latar Belakang Berlapis */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <motion.div
@@ -163,7 +149,7 @@ export default function HomePage() {
                 scale: { duration: 1.4, ease: EASE },
                 y: { duration: 3.4, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="relative z-20 flex h-60 w-60 items-center justify-center rounded-full border border-amber-300/45 bg-black/70 p-2.5 shadow-[0_0_110px_rgba(245,158,11,0.26)] md:h-72 md:w-72"
+              className="relative z-20 flex h-56 w-56 items-center justify-center rounded-full border border-amber-300/45 bg-black/70 p-2.5 shadow-[0_0_110px_rgba(245,158,11,0.26)] sm:h-64 sm:w-64 md:h-72 md:w-72"
             >
               <img
                 src={emblemSrc}
@@ -180,7 +166,7 @@ export default function HomePage() {
                 className="h-full w-full rounded-full object-cover contrast-115"
               />
             </motion.div>
-            <p className="relative z-20 mt-7 font-mono text-xs tracking-[0.45em] text-amber-200/95">
+            <p className="relative z-20 mt-7 text-center font-mono text-xs tracking-[0.3em] text-amber-200/95 sm:tracking-[0.45em]">
               {PROFILE.greeting}
             </p>
             <button
@@ -194,11 +180,11 @@ export default function HomePage() {
         )}
       </AnimatePresence>
 
-      {/* Header + Menu Desktop Toggle */}
+      {/* Header Responsif */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070b0a]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-6">
           <BrandMark monogram="AR" fullName={PROFILE.name} />
-          <nav className="flex items-center gap-6 text-sm text-zinc-400">
+          <nav className="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
             <a href="#tentang" className="transition hover:text-white">
               Tentang Saya
             </a>
@@ -212,44 +198,59 @@ export default function HomePage() {
               Kontak
             </a>
           </nav>
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setDesktopMode((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                desktopMode
-                  ? "border-amber-300 bg-amber-300 text-zinc-950"
-                  : "border-white/15 bg-white/5 text-zinc-200 hover:border-amber-300/50"
-              }`}
-            >
-              <Monitor className="h-3.5 w-3.5" />
-              <span>{desktopMode ? "Menu Desktop: Aktif" : "Menu Desktop"}</span>
-            </button>
+          <div className="flex items-center gap-2">
             <a
               href="#kontak"
               className="rounded-full border border-amber-300/40 bg-amber-300/10 px-4 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-300 hover:text-zinc-950"
             >
               Kontak
             </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Buka navigasi"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-zinc-200 md:hidden"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <div className="border-t border-white/10 bg-[#070b0a]/95 px-5 py-3 md:hidden">
+            <div className="flex flex-col gap-2 text-sm text-zinc-300">
+              <a href="#tentang" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-amber-200">
+                Tentang Saya
+              </a>
+              <a href="#ai-era" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-amber-200">
+                AI Era
+              </a>
+              <a href="#sorotan" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-amber-200">
+                Sorotan
+              </a>
+              <a href="#kontak" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-amber-200">
+                Kontak
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
-      <main className="relative z-20 mx-auto w-full max-w-6xl flex-1 px-6">
+      <main className="relative z-20 mx-auto w-full max-w-6xl flex-1 px-5 sm:px-6">
         {/* Hero */}
-        <section className="grid grid-cols-12 items-center gap-12 py-16 md:py-24">
+        <section className="grid grid-cols-1 items-center gap-10 py-14 md:grid-cols-12 md:gap-12 md:py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.78, ease: EASE }}
-            className="col-span-7 space-y-6"
+            className="space-y-6 md:col-span-7"
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-950/55 px-4 py-1.5 text-xs text-emerald-200">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               <HoverText>{PROFILE.greeting}</HoverText>
             </div>
 
-            <h1 className="font-serif text-5xl font-semibold leading-[1.03] tracking-tight text-white md:text-7xl">
+            <h1 className="font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl">
               Dari rasa ingin tahu jadi{" "}
               <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
                 identitas &amp; karya nyata.
@@ -263,7 +264,7 @@ export default function HomePage() {
             <motion.blockquote
               whileHover={{ x: 6, borderColor: "rgba(251, 191, 36, 0.55)" }}
               transition={{ type: "spring", stiffness: 250, damping: 24 }}
-              className="border-l-2 border-amber-300/50 bg-white/[0.025] px-5 py-3.5 text-base italic text-amber-100/95"
+              className="border-l-2 border-amber-300/50 bg-white/[0.025] px-5 py-3.5 text-sm italic text-amber-100/95 sm:text-base"
             >
               “{PROFILE.motto}”
             </motion.blockquote>
@@ -295,7 +296,7 @@ export default function HomePage() {
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -5 }}
             transition={{ duration: 0.75, ease: EASE }}
-            className="col-span-5 rounded-3xl border border-amber-200/20 bg-gradient-to-b from-emerald-950/55 via-[#0b1310] to-[#080c0b] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.6)]"
+            className="rounded-3xl border border-amber-200/20 bg-gradient-to-b from-emerald-950/55 via-[#0b1310] to-[#080c0b] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.6)] md:col-span-5"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2 text-xs text-amber-200">
@@ -312,7 +313,7 @@ export default function HomePage() {
               <motion.div
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="relative h-32 w-32 rounded-full border border-amber-300/40 p-1 shadow-[0_0_32px_rgba(245,158,11,0.22)]"
+                className="relative h-28 w-28 rounded-full border border-amber-300/40 p-1 shadow-[0_0_32px_rgba(245,158,11,0.22)] sm:h-32 sm:w-32"
               >
                 <img
                   src={emblemSrc}
@@ -334,25 +335,25 @@ export default function HomePage() {
                 <img
                   src={avatarSrc}
                   alt={PROFILE.name}
-                  className="h-14 w-14 rounded-full border border-amber-300/35 object-cover object-top"
+                  className="h-14 w-14 shrink-0 rounded-full border border-amber-300/35 object-cover object-top"
                 />
-                <div>
+                <div className="min-w-0">
                   <HoverText className="text-base font-semibold text-white">
                     {PROFILE.name}
                   </HoverText>
-                  <p className="text-xs text-zinc-400">{PROFILE.university}</p>
+                  <p className="truncate text-xs text-zinc-400">{PROFILE.university}</p>
                 </div>
               </div>
             </div>
 
             <dl className="mt-5 space-y-3 text-xs">
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
                 <dt className="text-zinc-400">Asal Daerah</dt>
                 <dd className="font-medium text-amber-200">
                   <HoverText>{PROFILE.origin}</HoverText>
                 </dd>
               </div>
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
                 <dt className="text-zinc-400">Kampus</dt>
                 <dd className="font-medium text-zinc-100">
                   <HoverText>{PROFILE.university}</HoverText>
@@ -363,33 +364,33 @@ export default function HomePage() {
         </section>
 
         {/* Latar Belakang & Foto */}
-        <section id="tentang" className="border-t border-white/10 py-20">
-          <div className="grid grid-cols-12 items-start gap-12">
+        <section id="tentang" className="border-t border-white/10 py-16 md:py-20">
+          <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.65, ease: EASE }}
-              className="col-span-7 space-y-6"
+              className="space-y-6 md:col-span-7"
             >
               <p className="font-mono text-xs tracking-[0.26em] text-amber-300/90">
                 LATAR BELAKANG
               </p>
-              <h2 className="font-serif text-4xl font-semibold leading-tight text-white md:text-5xl">
+              <h2 className="font-serif text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
                 <HoverText>
                   {PROFILE.greeting} Mahasiswa Informatika Universitas Almuslim.
                 </HoverText>
               </h2>
               <p className="text-base leading-relaxed text-zinc-300">{PROFILE.bio}</p>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <motion.div
                   whileHover={{ y: -3, borderColor: "rgba(251, 191, 36, 0.45)" }}
                   className="rounded-2xl border border-white/10 bg-white/[0.025] p-4"
                 >
                   <p className="text-xs text-zinc-400">Pendidikan</p>
                   <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100">
-                    <GraduationCap className="h-4 w-4 text-amber-300" />
+                    <GraduationCap className="h-4 w-4 shrink-0 text-amber-300" />
                     <HoverText>{PROFILE.university}</HoverText>
                   </p>
                 </motion.div>
@@ -399,7 +400,7 @@ export default function HomePage() {
                 >
                   <p className="text-xs text-zinc-400">Asal</p>
                   <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100">
-                    <Mountain className="h-4 w-4 text-emerald-300" />
+                    <Mountain className="h-4 w-4 shrink-0 text-emerald-300" />
                     <HoverText>{PROFILE.origin}</HoverText>
                   </p>
                 </motion.div>
@@ -430,7 +431,7 @@ export default function HomePage() {
               </div>
             </motion.div>
 
-            <div className="col-span-5">
+            <div className="md:col-span-5">
               <div className="group relative overflow-hidden rounded-3xl border border-amber-200/25 bg-gradient-to-b from-emerald-950/40 to-[#090f0d] p-3 shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
                 <img
                   src={avatarSrc}
@@ -452,32 +453,30 @@ export default function HomePage() {
         </section>
 
         {/* AI Ecosystem: ChatGPT, Gemini & Claude */}
-        <section id="ai-era" className="border-t border-white/10 py-20">
+        <section id="ai-era" className="border-t border-white/10 py-16 md:py-20">
           <div className="mb-10 max-w-3xl space-y-2">
             <p className="font-mono text-xs tracking-[0.26em] text-amber-300/90">
               AI ECOSYSTEM &amp; MOTIVASI
             </p>
-            <h2 className="font-serif text-4xl font-semibold text-white md:text-5xl">
+            <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl md:text-5xl">
               <HoverText>Jangan tertinggal: kuasai arah AI, bukan sekadar ikut-ikutan.</HoverText>
             </h2>
           </div>
 
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {AI_SPOTLIGHT.map((ai) => (
               <motion.article
                 key={ai.id}
                 whileHover={{ y: -5 }}
                 className={`rounded-3xl border p-6 transition ${ai.accent}`}
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <AiLogoMark id={ai.id} />
-                    <div>
-                      <h3 className="font-serif text-2xl font-semibold text-white">
-                        {ai.name}
-                      </h3>
-                      <p className="font-mono text-[11px] text-zinc-400">{ai.maker}</p>
-                    </div>
+                <div className="flex items-center gap-3">
+                  <AiLogoMark id={ai.id} />
+                  <div>
+                    <h3 className="font-serif text-2xl font-semibold text-white">
+                      {ai.name}
+                    </h3>
+                    <p className="font-mono text-[11px] text-zinc-400">{ai.maker}</p>
                   </div>
                 </div>
                 <p className="mt-4 text-xs font-medium text-amber-100/90">{ai.role}</p>
@@ -488,7 +487,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-5">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
             {TECH_PILLARS.map((pillar) => (
               <motion.div
                 key={pillar.code}
@@ -506,7 +505,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-3 gap-5">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             {AI_MOTIVATION.map((card) => (
               <motion.article
                 key={card.id}
@@ -529,9 +528,9 @@ export default function HomePage() {
         </section>
 
         {/* Sorotan Personal */}
-        <section id="sorotan" className="border-t border-white/10 py-20">
-          <div className="mb-10 flex items-end justify-between gap-4">
-            <h2 className="font-serif text-4xl font-semibold text-white md:text-5xl">
+        <section id="sorotan" className="border-t border-white/10 py-16 md:py-20">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl md:text-5xl">
               <HoverText>Sorotan Personal</HoverText>
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -552,7 +551,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {filteredProjects.map((project) => (
               <motion.article
                 key={project.id}
@@ -576,23 +575,29 @@ export default function HomePage() {
         </section>
 
         {/* Kontak */}
-        <section id="kontak" className="border-t border-white/10 py-20">
-          <div className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-white/[0.03] p-10 text-center">
-            <h2 className="font-serif text-4xl font-semibold text-white">Terhubung</h2>
+        <section id="kontak" className="border-t border-white/10 py-16 md:py-20">
+          <div className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-white/[0.03] p-7 text-center sm:p-10">
+            <h2 className="font-serif text-3xl font-semibold text-white sm:text-4xl">
+              Terhubung
+            </h2>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
                 className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-6 py-3 text-sm font-medium text-zinc-950"
               >
                 <Mail className="h-4 w-4" />
-                {PROFILE.email}
+                <span className="break-all">{PROFILE.email}</span>
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
                 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-3 text-sm text-zinc-200"
               >
-                {copiedEmail ? <Check className="h-4 w-4 text-emerald-300" /> : <Copy className="h-4 w-4" />}
+                {copiedEmail ? (
+                  <Check className="h-4 w-4 text-emerald-300" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
                 {copiedEmail ? "Tersalin" : "Salin Email"}
               </button>
               <a
