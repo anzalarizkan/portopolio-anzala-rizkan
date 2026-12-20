@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
   ArrowUpRight,
   Mail,
-  MapPin,
+  GraduationCap,
   ExternalLink,
   Sparkles,
   Copy,
@@ -13,9 +13,12 @@ import {
   Layers,
   X,
   Compass,
+  Mountain,
+  Terminal,
 } from "lucide-react";
 import { BrandMark } from "./components/BrandMark";
 import { ParticleName } from "./components/ParticleName";
+import { IntroStorm } from "./components/IntroStorm";
 import { PROFILE, PROJECTS, SKILLS, type Project } from "../data/portfolio";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -23,6 +26,7 @@ const CATEGORIES = ["Semua", "Web System", "Creative & Visual", "Academic"] as c
 
 export default function HomePage() {
   const [showIntro, setShowIntro] = useState(true);
+  const [lightning, setLightning] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string>("Semua");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -35,7 +39,7 @@ export default function HomePage() {
   });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowIntro(false), 2300);
+    const timer = window.setTimeout(() => setShowIntro(false), 2900);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -58,7 +62,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#050807] text-zinc-100 selection:bg-amber-300 selection:text-zinc-950">
+    <div className="relative flex min-h-screen flex-col bg-[#050807] text-zinc-100 selection:bg-amber-300 selection:text-zinc-950">
       {/* Ambient Glow & Grid */}
       <div
         aria-hidden="true"
@@ -76,69 +80,50 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Vignette Gotik Halus */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_42%,rgba(2,4,4,0.86)_100%)]"
-      />
-
       {/* Scroll Progress */}
       <motion.div
         style={{ scaleX }}
         className="fixed left-0 right-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-emerald-300 via-amber-300 to-amber-100"
       />
 
-      {/* Intro Halloween Dramatis — Langsung Logo (Tanpa Bulatan) */}
+      {/* Intro Halloween Dramatis (Petir + Hujan Khusus Intro, Tanpa Bulatan) */}
       <AnimatePresence>
         {showIntro && (
           <motion.div
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, filter: "brightness(2.2) contrast(1.4)" }}
-            transition={{ duration: 0.55, ease: EASE }}
+            exit={{ opacity: 0, filter: "brightness(2.4) contrast(1.5)" }}
+            transition={{ duration: 0.6, ease: EASE }}
+            style={{
+              transform:
+                lightning > 0.35
+                  ? `translate3d(${(lightning - 0.5) * 8}px, ${(0.5 - lightning) * 4}px, 0)`
+                  : undefined,
+            }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-[#020303] px-6"
           >
-            {/* Kilatan Petir & Flicker Horor */}
-            <motion.div
-              aria-hidden="true"
-              animate={{
-                opacity: [0, 0.72, 0, 0.12, 0.92, 0.05, 0.48, 0],
-              }}
-              transition={{
-                duration: 2.3,
-                times: [0, 0.07, 0.13, 0.25, 0.34, 0.45, 0.62, 1],
-                repeat: 0,
-              }}
-              className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(254,243,199,0.55),rgba(127,29,29,0.22)_45%,rgba(0,0,0,0.95)_85%)]"
-            />
+            <IntroStorm active={showIntro} onLightning={setLightning} />
 
-            {/* Kabut / Asap Gotik Bergerak */}
+            {/* Kabut Merah/Gotik & Vignette */}
             <motion.div
               aria-hidden="true"
-              animate={{ x: ["-6%", "6%", "-4%"], opacity: [0.22, 0.42, 0.25] }}
+              animate={{ x: ["-5%", "5%", "-3%"], opacity: [0.24, 0.45, 0.25] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(153,27,27,0.24),transparent_65%)]"
+              className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(153,27,27,0.28),transparent_68%)]"
             />
-
-            {/* Vignette Tebal Khusus Intro */}
             <div
               aria-hidden="true"
               className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_center,transparent_22%,rgba(0,0,0,0.96)_100%)]"
             />
 
-            {/* Logo Langsung Tampil (Tajam, Tanpa Lingkaran) */}
+            {/* Logo Langsung Muncul Tajam */}
             <motion.div
-              initial={{ opacity: 0, scale: 1.14, y: 8 }}
+              initial={{ opacity: 0, scale: 1.24, y: 12 }}
               animate={{
-                opacity: [0, 1, 0.35, 1, 0.85, 1],
-                scale: [1.14, 1, 1.02, 1, 1.01, 1],
-                x: [0, -4, 5, -2, 2, 0],
+                opacity: [0, 1, 0.45, 1, 0.9, 1],
+                scale: [1.24, 1, 1.03, 1, 1.01, 1],
               }}
-              transition={{
-                duration: 1.45,
-                times: [0, 0.16, 0.28, 0.42, 0.72, 1],
-                ease: EASE,
-              }}
-              className="relative z-10 border border-amber-300/35 bg-black/70 p-2.5 shadow-[0_0_90px_rgba(185,28,28,0.42),0_0_45px_rgba(245,158,11,0.28)]"
+              transition={{ duration: 1.65, times: [0, 0.18, 0.3, 0.46, 0.75, 1], ease: EASE }}
+              className="relative z-20 border border-amber-300/40 bg-black/75 p-2.5 shadow-[0_0_110px_rgba(185,28,28,0.48),0_0_50px_rgba(245,158,11,0.3)]"
             >
               <img
                 src={emblemSrc}
@@ -152,28 +137,28 @@ export default function HomePage() {
                   img.dataset.fallbackApplied = "1";
                   img.src = "/images/foto.png";
                 }}
-                className="h-52 w-52 object-cover contrast-125 brightness-105 md:h-64 md:w-64"
+                className="h-56 w-56 object-cover contrast-125 brightness-105 md:h-68 md:w-68"
               />
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.45, ease: EASE }}
-              className="relative z-10 mt-6 text-center"
+              transition={{ delay: 0.35, duration: 0.5, ease: EASE }}
+              className="relative z-20 mt-6 text-center"
             >
-              <p className="text-xs uppercase tracking-[0.5em] text-amber-200/90">
+              <p className="text-xs uppercase tracking-[0.52em] text-amber-200/95">
                 {PROFILE.brand}
               </p>
-              <p className="mt-1.5 text-[11px] tracking-[0.2em] text-red-300/70">
-                MIDNIGHT ARCHIVE • HALLOWEEN EDITION
+              <p className="mt-1.5 text-[11px] tracking-[0.22em] text-red-300/80">
+                STORM ARCHIVE • HALLOWEEN PRELUDE
               </p>
             </motion.div>
 
             <button
               type="button"
               onClick={() => setShowIntro(false)}
-              className="relative z-10 mt-7 border border-red-400/35 bg-black/75 px-5 py-1.5 text-xs text-zinc-200 transition hover:border-amber-300 hover:text-amber-200"
+              className="relative z-20 mt-7 border border-red-400/40 bg-black/80 px-5 py-1.5 text-xs text-zinc-200 transition hover:border-amber-300 hover:text-amber-200"
             >
               Masuk sekarang →
             </button>
@@ -214,7 +199,7 @@ export default function HomePage() {
             transition={{ duration: 0.72, ease: EASE }}
             className="space-y-6 md:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-950/55 px-3.5 py-1 text-xs text-emerald-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-950/55 px-3.5 py-1 text-xs text-emerald-200 transition hover:border-amber-300/40">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               <span>{PROFILE.role}</span>
             </div>
@@ -229,6 +214,14 @@ export default function HomePage() {
             <div className="pt-1">
               <ParticleName text={PROFILE.name} className="w-full max-w-xl" />
             </div>
+
+            <motion.blockquote
+              whileHover={{ x: 6, borderColor: "rgba(251, 191, 36, 0.55)" }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
+              className="border-l-2 border-amber-300/45 bg-white/[0.02] px-4 py-3 text-sm italic text-amber-100/90"
+            >
+              “{PROFILE.motto}”
+            </motion.blockquote>
 
             <p className="max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg">
               {PROFILE.bio}
@@ -255,17 +248,18 @@ export default function HomePage() {
           <motion.aside
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
-            className="relative overflow-hidden rounded-3xl border border-amber-200/20 bg-gradient-to-b from-emerald-950/55 via-[#0b1310] to-[#080c0b] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.6)] md:col-span-5"
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="group relative overflow-hidden rounded-3xl border border-amber-200/20 bg-gradient-to-b from-emerald-950/55 via-[#0b1310] to-[#080c0b] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.6)] md:col-span-5"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <div className="flex items-center gap-2 text-xs text-amber-200">
+              <div className="flex items-center gap-2 text-xs text-amber-200 transition duration-300 group-hover:translate-x-1">
                 <Compass className="h-4 w-4" />
                 <span>Edition 2026</span>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-[11px] text-emerald-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                Open to Work
+                Informatika
               </span>
             </div>
 
@@ -282,7 +276,7 @@ export default function HomePage() {
                   img.dataset.fallbackApplied = "1";
                   img.src = "/images/foto.png";
                 }}
-                className="h-28 w-28 rounded-xl border border-amber-300/25 object-cover drop-shadow-[0_0_26px_rgba(245,158,11,0.3)]"
+                className="h-28 w-28 rounded-xl border border-amber-300/25 object-cover transition duration-500 group-hover:scale-105"
               />
               <div className="mt-3 flex w-full items-center gap-3.5 border-t border-white/10 pt-3.5">
                 <img
@@ -290,31 +284,37 @@ export default function HomePage() {
                   alt={PROFILE.name}
                   className="h-14 w-14 rounded-2xl border border-amber-300/30 object-cover object-top"
                 />
-                <div>
+                <div className="transition duration-300 group-hover:translate-x-1">
                   <p className="text-sm font-semibold text-white">{PROFILE.name}</p>
-                  <p className="text-xs text-zinc-400">{PROFILE.brand}</p>
+                  <p className="text-xs text-zinc-400">{PROFILE.university}</p>
                 </div>
               </div>
             </div>
 
             <dl className="mt-5 space-y-3 text-xs">
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
-                <dt className="text-zinc-400">Fokus Utama</dt>
-                <dd className="font-medium text-amber-200">Web &amp; Visual 9:16</dd>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5 transition duration-300 group-hover:border-amber-300/30">
+                <dt className="text-zinc-400">Asal Daerah</dt>
+                <dd className="font-medium text-amber-200 transition duration-300 group-hover:-translate-x-0.5">
+                  {PROFILE.origin}
+                </dd>
               </div>
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5 transition duration-300 group-hover:border-amber-300/30">
+                <dt className="text-zinc-400">Kampus</dt>
+                <dd className="font-medium text-zinc-100 transition duration-300 group-hover:-translate-x-0.5">
+                  Almuslim
+                </dd>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5 transition duration-300 group-hover:border-amber-300/30">
                 <dt className="text-zinc-400">Arsip Kurasi</dt>
-                <dd className="font-medium text-zinc-100">{PROJECTS.length} Proyek</dd>
-              </div>
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/25 px-3.5 py-2.5">
-                <dt className="text-zinc-400">Lokasi</dt>
-                <dd className="font-medium text-zinc-100">Aceh, Indonesia</dd>
+                <dd className="font-medium text-zinc-100 transition duration-300 group-hover:-translate-x-0.5">
+                  {PROJECTS.length} Karya
+                </dd>
               </div>
             </dl>
           </motion.aside>
         </section>
 
-        {/* Bagian Foto + Cerita Diri */}
+        {/* Bagian Foto + Latar Belakang Profesional */}
         <section id="tentang" className="border-t border-white/10 py-20">
           <div className="grid items-start gap-12 md:grid-cols-12">
             <motion.div
@@ -326,33 +326,58 @@ export default function HomePage() {
             >
               <div className="space-y-3">
                 <p className="text-xs uppercase tracking-[0.24em] text-amber-300/90">
-                  Tentang Diri
+                  Latar Belakang
                 </p>
                 <h2 className="text-3xl font-semibold leading-snug text-white md:text-4xl">
-                  Halo, saya {PROFILE.name}. Saya menikmati proses merangkai kode, estetika, dan cerita.
+                  {PROFILE.name} — Mahasiswa Informatika yang merangkai kode, estetika, dan cerita.
                 </h2>
               </div>
 
               <p className="text-sm leading-relaxed text-zinc-300 md:text-base">
-                Ruang ini saya bangun sebagai catatan personal—bukan sekadar daftar tautan—untuk
-                membagikan sudut pandang, eksplorasi antarmuka, serta karya visual yang saya
-                kerjakan dengan penuh ketelitian.
+                {PROFILE.bio}
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-                  <p className="text-xs text-zinc-400">Lokasi</p>
-                  <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100">
-                    <MapPin className="h-4 w-4 text-amber-300" />
-                    {PROFILE.location}
+                <motion.div
+                  whileHover={{ y: -3, borderColor: "rgba(251, 191, 36, 0.45)" }}
+                  transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                  className="group rounded-2xl border border-white/10 bg-white/[0.025] p-4"
+                >
+                  <p className="text-xs text-zinc-400">Pendidikan</p>
+                  <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100 transition duration-300 group-hover:translate-x-1">
+                    <GraduationCap className="h-4 w-4 shrink-0 text-amber-300" />
+                    {PROFILE.university}
                   </p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-                  <p className="text-xs text-zinc-400">Pendekatan</p>
-                  <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100">
-                    <Layers className="h-4 w-4 text-emerald-300" />
-                    Presisi &amp; Karakter
+                </motion.div>
+                <motion.div
+                  whileHover={{ y: -3, borderColor: "rgba(52, 211, 153, 0.45)" }}
+                  transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                  className="group rounded-2xl border border-white/10 bg-white/[0.025] p-4"
+                >
+                  <p className="text-xs text-zinc-400">Latar Asal</p>
+                  <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-zinc-100 transition duration-300 group-hover:translate-x-1">
+                    <Mountain className="h-4 w-4 shrink-0 text-emerald-300" />
+                    {PROFILE.origin}
                   </p>
+                </motion.div>
+              </div>
+
+              <div className="space-y-2.5">
+                <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">
+                  Nilai &amp; Fokus Utama
+                </p>
+                <div className="space-y-2.5">
+                  {PROFILE.highlights.map((item) => (
+                    <motion.div
+                      key={item}
+                      whileHover={{ x: 6, borderColor: "rgba(251, 191, 36, 0.35)" }}
+                      transition={{ type: "spring", stiffness: 320, damping: 25 }}
+                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 text-sm text-zinc-200"
+                    >
+                      <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+                      <span>{item}</span>
+                    </motion.div>
+                  ))}
                 </div>
               </div>
 
@@ -362,12 +387,14 @@ export default function HomePage() {
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {SKILLS.map((skill) => (
-                    <span
+                    <motion.span
                       key={skill}
+                      whileHover={{ y: -2, scale: 1.03 }}
+                      transition={{ type: "spring", stiffness: 360, damping: 22 }}
                       className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-zinc-200 transition hover:border-amber-300/40"
                     >
                       {skill}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>
@@ -391,10 +418,11 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between px-2 pb-1 text-xs">
-                  <span className="font-medium tracking-wide text-zinc-200">
+                  <span className="font-medium tracking-wide text-zinc-200 transition duration-300 group-hover:translate-x-1">
                     {PROFILE.brand}
                   </span>
-                  <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 text-[11px] text-amber-200">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 text-[11px] text-amber-200">
+                    <Layers className="h-3 w-3" />
                     Editorial Portrait
                   </span>
                 </div>
@@ -446,11 +474,12 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.5, delay: idx * 0.06, ease: EASE }}
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
                 onClick={() => setSelectedProject(project)}
-                className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-amber-300/45 hover:bg-white/[0.055]"
+                className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-amber-300/45 hover:bg-white/[0.055]"
               >
-                <div>
+                <div className="transition duration-300 group-hover:translate-x-1">
                   <div className="flex items-center justify-between text-xs text-zinc-400">
                     <span className="text-amber-300/90">{project.category}</span>
                     <span>{project.year}</span>
@@ -458,7 +487,7 @@ export default function HomePage() {
                   <h3 className="mt-3 text-lg font-semibold text-white transition group-hover:text-amber-200">
                     {project.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 transition group-hover:text-zinc-300">
                     {project.description}
                   </p>
                 </div>
@@ -475,8 +504,10 @@ export default function HomePage() {
                     ))}
                   </div>
                   <div className="flex items-center justify-between border-t border-white/10 pt-3 text-xs text-zinc-400">
-                    <span>Buka detail</span>
-                    <ArrowUpRight className="h-4 w-4 text-amber-300 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="transition duration-300 group-hover:translate-x-1 group-hover:text-amber-200">
+                      Buka detail
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-amber-300 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </div>
                 </div>
               </motion.article>
@@ -486,11 +517,17 @@ export default function HomePage() {
 
         {/* Kontak */}
         <section id="kontak" className="border-t border-white/10 py-20">
-          <div className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center md:p-12">
-            <p className="text-xs uppercase tracking-[0.24em] text-amber-300/90">
+          <motion.div
+            whileHover={{ y: -3, borderColor: "rgba(251, 191, 36, 0.35)" }}
+            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            className="group mx-auto max-w-2xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center md:p-12"
+          >
+            <p className="text-xs uppercase tracking-[0.24em] text-amber-300/90 transition duration-300 group-hover:tracking-[0.3em]">
               Kontak
             </p>
-            <h2 className="mt-2 text-3xl font-semibold text-white">Terhubung</h2>
+            <h2 className="mt-2 text-3xl font-semibold text-white transition duration-300 group-hover:scale-[1.01]">
+              Terhubung
+            </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
               Punya cerita, diskusi, atau kolaborasi? Kirim pesan kapan saja.
             </p>
@@ -534,9 +571,9 @@ export default function HomePage() {
                 </a>
               )}
 
-              {(PROFILE as { tiktok?: string }).tiktok && (
+              {PROFILE.tiktok && (
                 <a
-                  href={(PROFILE as { tiktok?: string }).tiktok}
+                  href={PROFILE.tiktok}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white transition hover:bg-white/10"
@@ -546,12 +583,12 @@ export default function HomePage() {
                 </a>
               )}
             </div>
-          </div>
+          </motion.div>
         </section>
       </main>
 
       <footer className="relative z-20 border-t border-white/10 py-8 text-center text-xs text-zinc-500">
-        © 2026 {PROFILE.name} • {PROFILE.brand}
+        © 2026 {PROFILE.name} • {PROFILE.university}
       </footer>
 
       <AnimatePresence>

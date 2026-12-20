@@ -14,9 +14,12 @@ export interface Profile {
   brand: string;
   name: string;
   role: string;
+  university: string;
+  origin: string;
   avatar: string;
-  location: string;
+  motto: string;
   bio: string;
+  highlights: string[];
   email: string;
   github: string;
   instagram: string;
@@ -24,12 +27,20 @@ export interface Profile {
 }
 
 export const PROFILE: Profile = {
-  brand: "ANZALA.RIZKAN",
-  name: "Anzala Rizkan",
-  role: "Web Developer & Creative Designer",
+  brand: "ANZAL.RIZKAN",
+  name: "Anzal Rizkan",
+  role: "Mahasiswa Informatika • Web Developer & Creative Designer",
+  university: "Universitas Almuslim (Aceh / Bireuen)",
+  origin: "Aceh / Bener Meriah",
   avatar: "/images/foto.png",
-  location: "Desa Negeri Antara, Pintu Rime Gayo, Aceh",
-  bio: "Membangun aplikasi web yang rapi dan fungsional, antarmuka modern, serta visual kreatif dan editorial.",
+  motto:
+    "Kode yang kuat bukan sekadar berjalan di server, melainkan bertahan di tengah perubahan dan memberi dampak nyata.",
+  bio: "Mahasiswa Informatika Universitas Almuslim (Aceh/Bireuen) yang berasal dari Aceh/Bener Meriah. Fokus merancang arsitektur web modern, antarmuka presisi, serta visual editorial yang memadukan logika sistem dan karakter estetik.",
+  highlights: [
+    "Pengembangan aplikasi web penuh alur (Next.js, React, TypeScript, PHP & MySQL)",
+    "Perancangan antarmuka kinetik, identitas visual, dan komposisi 9:16",
+    "Dokumentasi riset & analisis sosial-budaya berbasis struktur data",
+  ],
   email: "anzalarizkan40@gmail.com",
   github: "https://github.com/anzalarizkan",
   instagram: "https://www.instagram.com/anzalarizkan?gwpx=MTUzZnI1djFxcWR6Zw==",
